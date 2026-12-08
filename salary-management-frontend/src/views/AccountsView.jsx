@@ -119,6 +119,8 @@ export function AccountsView({
               Save Salary Details
             </button>
 
+            {error && <p style={{ color: "red" }}>{error}</p>}
+
             {salarySuccess && <p style={{ color: "green" }}>{salarySuccess}</p>}
           </div>
         ) : (

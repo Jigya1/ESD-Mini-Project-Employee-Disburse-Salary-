@@ -31,7 +31,16 @@ export async function apiFetch(url, options = {}) {
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.error || "Something went wrong");
+
+    const errorMessage =
+      errorData.error ||
+      errorData.message ||
+      Object.entries(errorData)
+        .map(([field, message]) => `${field}: ${message}`)
+        .join(", ") ||
+      "Something went wrong";
+
+    throw new Error(errorMessage);
   }
 
   if (response.status === 204) {
